@@ -351,11 +351,26 @@ window.addEventListener('scroll',()=>{
     }
   }, { passive: true });
 
-  // ─── WhatsApp button (Open Modal) ────────────
-  document.getElementById('btn-whatsapp')?.addEventListener('click', () => {
+  // ─── Open Modal buttons ───────────────────────
+  const openLeadModal = () => {
     const modal = document.getElementById('lead-modal');
     modal?.classList.add('open');
     document.body.style.overflow = 'hidden';
+  };
+
+  document.getElementById('btn-whatsapp')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openLeadModal();
+  });
+
+  document.getElementById('btn-eu-quero')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openLeadModal();
+  });
+
+  document.getElementById('btn-iniciar-atendimento')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openLeadModal();
   });
 
   // Modal Close Logic
@@ -466,15 +481,17 @@ window.addEventListener('scroll',()=>{
       options: [{ text: "Voltar", id: "start" }]
     },
     talk_human: {
-      text: "Vou te encaminhar para Ronaldo no WhatsApp. Só um momento...",
+      text: "Vou te encaminhar para o atendimento no WhatsApp. Só um momento...",
       action: () => {
-        // Fecha o chatbot para não ficar sobreposto ao modal.
+        // Fecha o chatbot.
         chatbotWindow?.classList.remove('open');
 
-        // Abre o modal de cadastro para capturar os dados e enviar ao atendente selecionado.
+        // Remove o formulário/modal e redireciona direto para o contato.
         const modal = document.getElementById('lead-modal');
-        modal?.classList.add('open');
-        document.body.style.overflow = 'hidden';
+        modal?.classList.remove('open');
+        document.body.style.overflow = '';
+
+        window.open('https://wa.me/5531981213939', '_blank');
       },
       options: [{ text: "Voltar", id: "start" }]
     }
